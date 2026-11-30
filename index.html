@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howrah Bridge: A Statics Workbench</title>
+<meta name="description" content="An interactive statics workbench built on a simplified planar model of the Howrah Bridge: truss analysis by the method of joints, beams, shear force and bending moment diagrams.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🌉</text></svg>">
+</head>
+<body data-palette="#c2410c,#1d4ed8">
+
+<noscript>
+  <div class="boot-warn">This page is an interactive solver and needs JavaScript enabled.</div>
+</noscript>
+
+<div class="boot-warn" id="bootWarn" hidden>
+  <b>The app did not start.</b>
+  This page loads as an ES module, so it must be served over http. Opening
+  <code>index.html</code> straight from disk will not work.
+  From the project folder run <code>python3 -m http.server 8000</code>
+  and open <code>http://localhost:8000</code>.
+</div>
+
+<header>
+  <h1>Howrah Bridge <em>statics workbench</em></h1>
+  <p class="sub">Rabindra Setu, Kolkata (1943), simplified to a planar truss and solved live by the method of joints.</p>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-mode="bridge" aria-selected="true">Bridge</button>
+  <button class="tab" role="tab" data-mode="beam"   aria-selected="false">Beam</button>
+  <button class="tab" role="tab" data-mode="build"  aria-selected="false">Free build</button>
+  <button class="tab" role="tab" data-mode="about"  aria-selected="false">Model</button>
+</nav>
+<div class="rule-full"></div>
+
+<div class="wrap">
+<div class="stage">
+
+  <!-- ======================= BRIDGE ======================= -->
+  <section id="m-bridge">
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h2 id="bridgeTitle">Elevation, whole bridge</h2>
+        <span class="meta" id="bridgeNote"></span>
+      </div>
+      <svg id="svgBridge" viewBox="0 0 1180 408" role="img" aria-label="Howrah Bridge truss elevation with member forces"></svg>
+      <div class="titleblock">
+        <span class="key"><i class="t"></i>Tension</span>
+        <span class="key"><i class="c"></i>Compression</span>
+        <span class="key"><i class="z"></i>Near zero</span>
+        <span class="tb"><span>Line thickness shows the size of the force. Click any member for details.</span></span>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="sheet-hd"><h2>Deck as a beam: shear force and bending moment</h2>
+        <span class="meta" id="bridgeBeamNote"></span></div>
+      <svg id="svgBridgeBeam" viewBox="0 0 1180 380" role="img" aria-label="Shear force and bending moment diagrams for the bridge deck"></svg>
+      <div class="titleblock"><span class="tb"><span>The suspended span is simply supported on the two cantilever tips, so the bending moment returns to zero at each expansion joint.</span></span></div>
+    </div>
+  </section>
+
+  <!-- ======================= BEAM ======================= -->
+  <section id="m-beam" class="hidden">
+    <div class="sheet">
+      <div class="sheet-hd"><h2>Beam, loading and reactions</h2><span class="meta" id="beamNote"></span></div>
+      <svg id="svgBeam" viewBox="0 0 1180 190" role="img" aria-label="Beam with loads and supports"></svg>
+      <div class="titleblock"><span class="tb"><span>Drag a load along the beam or drag a support to move it. Use the panel to add or remove loads.</span></span></div>
+    </div>
+    <div class="sheet">
+      <div class="sheet-hd"><h2>Shear force diagram</h2><span class="meta" id="sfdNote"></span></div>
+      <svg id="svgSFD" viewBox="0 0 1180 215" role="img" aria-label="Shear force diagram"></svg>
+    </div>
+    <div class="sheet">
+      <div class="sheet-hd"><h2>Bending moment diagram</h2><span class="meta" id="bmdNote"></span></div>
+      <svg id="svgBMD" viewBox="0 0 1180 215" role="img" aria-label="Bending moment diagram"></svg>
+      <div class="titleblock"><span class="tb"><span>Sagging is positive and drawn below the axis, on the tension face. The largest moment and the points of zero shear are marked.</span></span></div>
+    </div>
+  </section>
+
+  <!-- ======================= FREE BUILD ======================= -->
+  <section id="m-build" class="hidden">
+    <div class="sheet">
+      <div class="sheet-hd"><h2>Free build</h2><span class="meta" id="buildNote"></span></div>
+      <svg id="svgBuild" viewBox="0 0 1180 470" role="img" aria-label="Truss builder canvas"></svg>
+      <div class="titleblock">
+        <span class="key"><i class="t"></i>Tension</span>
+        <span class="key"><i class="c"></i>Compression</span>
+        <span class="key"><i class="z"></i>Near zero</span>
+        <span class="tb" id="buildHelp"><span>Click empty space to add a joint. Click two joints to connect them.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section id="m-about" class="hidden">
+    <div class="sheet"><div class="sheet-hd"><h2>How the real bridge was simplified</h2></div>
+      <div style="padding:16px 18px" class="prose" id="aboutProse"></div></div>
+  </section>
+
+</div><!-- /stage -->
+
+<aside class="side" id="side"></aside>
+</div><!-- /wrap -->
+<div class="tip" id="tip"></div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  // main.js sets data-booted on <html>. If it has not appeared shortly after
+  // load, the module failed to load (almost always the file:// case above).
+  addEventListener("load", () => setTimeout(() => {
+    if (!document.documentElement.hasAttribute("data-booted"))
+      document.getElementById("bootWarn").hidden = false;
+  }, 600));
+</script>
+</body>
+</html>
