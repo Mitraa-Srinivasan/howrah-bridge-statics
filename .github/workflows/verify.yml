@@ -1,0 +1,45 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  solver:
+    name: Solver verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r verification/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Python reference vs hand calculations
+        run: python3 verification/test_solver.py
+
+      - name: Beam engine vs closed-form solutions
+        run: python3 verification/beam.py
+
+      - name: Shipped JS modules vs Python reference
+        working-directory: verification
+        run: node verify.mjs
+
+  smoke:
+    name: Page loads without errors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm i -D puppeteer@23
+      - name: Boot every tab and fail on any console error
+        run: node .github/smoke.mjs

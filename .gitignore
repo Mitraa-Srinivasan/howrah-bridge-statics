@@ -1,0 +1,16 @@
+# dependencies (CI installs puppeteer ad hoc; nothing is needed to serve the site)
+node_modules/
+package.json
+package-lock.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
